@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Crown Studio · 엠버 크라운 스튜디오</title>
+<meta name="description" content="Ember Crown Studio(엠버 크라운 스튜디오)는 모바일 판타지 RPG 벨모라스(VELMORAS)를 만드는 인디 게임 스튜디오입니다.">
+<meta property="og:title" content="Ember Crown Studio">
+<meta property="og:description" content="모바일 판타지 RPG 벨모라스(VELMORAS) 개발사 · Developer of VELMORAS">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/studio-logo.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+    --bg:#0d0b0a; --panel:#17130f; --line:#2c241c; --text:#efe7dc; --muted:#a8998a;
+    --ember:#f07a28; --ember2:#ffb347;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--ember2)}
+  a:hover{color:#ffd08a}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  header.top{position:sticky;top:0;z-index:10;background:rgba(13,11,10,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;letter-spacing:.06em}
+  .brand img{width:34px;height:34px}
+  nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:8px}
+  .lang button{background:none;border:0;color:var(--muted);padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ember);color:#160c04;font-weight:700}
+  @media (max-width:720px){ nav{display:none} .lang{margin-left:auto} }
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;text-align:center;padding:96px 0 84px;
+    background:radial-gradient(ellipse 60% 55% at 50% 40%,rgba(240,122,40,.20),transparent 70%)}
+  .hero img{width:min(260px,60vw);height:auto;filter:drop-shadow(0 0 40px rgba(240,122,40,.35))}
+  .hero h1{margin:8px 0 0;font-size:clamp(30px,6vw,52px);letter-spacing:.16em;font-weight:800}
+  .hero .sub{margin:4px 0 0;color:var(--muted);letter-spacing:.3em;font-size:12px}
+  .hero p.lead{max-width:620px;margin:28px auto 0;font-size:17px;color:#d9cdbf}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.3em;color:var(--ember);margin:0 0 8px;font-weight:700;text-transform:uppercase}
+  h3{font-size:clamp(24px,3.6vw,34px);margin:0 0 20px;line-height:1.3}
+
+  /* game */
+  .game{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start}
+  .game .icon{width:100%;border-radius:22%;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+  @media (max-width:760px){ .game{grid-template-columns:1fr} .game .icon{max-width:220px;margin:0 auto;display:block} }
+  .tag{display:inline-block;font-size:12px;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;margin:0 6px 8px 0}
+  .feats{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+  .feats li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .feats b{display:block;color:var(--text);margin-bottom:2px}
+  .feats span{color:var(--muted);font-size:15px}
+  .warn{margin-top:22px;border-left:3px solid var(--ember);background:rgba(240,122,40,.08);padding:14px 16px;border-radius:0 10px 10px 0;font-size:15px}
+  .btns{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px}
+  .btn.primary{background:var(--ember);color:#160c04}
+  .btn.primary:hover{background:var(--ember2);color:#160c04}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--ember);color:var(--text)}
+  .status{margin-top:14px;color:var(--muted);font-size:14px}
+
+  /* studio */
+  .studio p{max-width:720px;color:#d9cdbf;font-size:16px}
+
+  /* contact & business */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:760px){ .cols{grid-template-columns:1fr} }
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .card h4{margin:0 0 12px;font-size:16px}
+  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+  dt{color:var(--muted);white-space:nowrap}
+  dd{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--muted)}
+
+  [data-en]{display:none}
+  html[lang="en"] [data-ko]{display:none}
+  html[lang="en"] [data-en]{display:revert}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/studio-logo.png" alt="">EMBER CROWN</a>
+    <nav>
+      <a href="#game"><span data-ko>게임</span><span data-en>Game</span></a>
+      <a href="#studio"><span data-ko>스튜디오</span><span data-en>Studio</span></a>
+      <a href="#contact"><span data-ko>문의</span><span data-en>Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img src="img/studio-logo.png" alt="Ember Crown Studio logo">
+    <h1>EMBER CROWN</h1>
+    <p class="sub">STUDIO · A KJH PRODUCTION</p>
+    <p class="lead">
+      <span data-ko>엠버 크라운 스튜디오는 혼자서도 깊이 빠져들 수 있는 판타지 RPG를 만드는 한국의 인디 게임 스튜디오입니다.</span>
+      <span data-en>Ember Crown Studio is an independent game studio in Korea, making fantasy RPGs you can lose yourself in, even playing alone.</span>
+    </p>
+  </div>
+</div>
+
+<section id="game">
+  <div class="wrap game">
+    <img class="icon" src="img/velmoras-icon.jpg" alt="VELMORAS app icon">
+    <div>
+      <h2><span data-ko>첫 번째 게임</span><span data-en>Our first game</span></h2>
+      <h3><span data-ko>벨모라스</span> VELMORAS</h3>
+      <div>
+        <span class="tag"><span data-ko>모바일 3D 판타지 RPG</span><span data-en>Mobile 3D fantasy RPG</span></span>
+        <span class="tag"><span data-ko>오프라인 싱글플레이</span><span data-en>Offline single-player</span></span>
+        <span class="tag">한국어 · English · 日本語 · 繁體中文</span>
+      </div>
+      <p>
+        <span data-ko>백 년 전 ‘잿불의 밤’, 왕국은 하룻밤에 불탔습니다. 변방 마을 회색여울에서 시작해 첫 번째 대륙 하르벤을 여행하는 애니풍 3D 액션 RPG입니다.</span>
+        <span data-en>A hundred years ago, on the Night of Cinders, the kingdom burned in a single night. Begin in the frontier village of Greyford and journey across Harven, the first continent, in this anime-style 3D action RPG.</span>
+      </p>
+      <ul class="feats">
+        <li>
+          <b><span data-ko>세 가지 직업, 직접 조작하는 전투</span><span data-en>Three classes, hands-on combat</span></b>
+          <span data-ko>검사, 암살자, 실바렌 궁수 중 하나를 골라 직접 베고, 구르고, 막으며 싸웁니다. 자동 사냥은 없습니다.</span>
+          <span data-en>Play as a Swordsman, an Assassin or a Sylvaren Archer, and fight with your own dodges, blocks and combos. There is no auto-battle.</span>
+        </li>
+        <li>
+          <b><span data-ko>무료로 시작</span><span data-en>Free to start</span></b>
+          <span data-ko>회색여울 이야기까지 무료로 즐길 수 있고, 첫 번째 대륙 하르벤의 나머지 이야기는 5,000원 한 번 구매로 열립니다.</span>
+          <span data-en>The Greyford chapter is free. The rest of Harven, the first continent, unlocks with a single one-time purchase (₩5,000 in Korea; local prices are shown on the store).</span>
+        </li>
+        <li>
+          <b><span data-ko>광고 없음 · 유료 확률형 상품 없음</span><span data-en>No ads · No paid gacha</span></b>
+          <span data-ko>게임 안에 광고가 없고, 돈을 내고 확률로 아이템을 뽑는 상품도 팔지 않습니다.</span>
+          <span data-en>There are no ads in the game, and nothing is sold for real money by chance.</span>
+        </li>
+      </ul>
+      <div class="warn">
+        <span data-ko>⚠ 이 게임은 부활석 없이 사망할 경우 캐릭터가 영구적으로 소멸됩니다. 소멸된 캐릭터는 되돌릴 수 없습니다.</span>
+        <span data-en>⚠ In this game, if your character dies without a Revival Stone, the character is permanently lost and cannot be restored.</span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://www.youtube.com/@velmorasgame" target="_blank" rel="noopener"><span data-ko>▶ 유튜브 채널</span><span data-en>▶ YouTube channel</span></a>
+      </div>
+      <p class="status">
+        <span data-ko>Google Play · App Store 출시 준비 중입니다.</span>
+        <span data-en>Coming soon to Google Play and the App Store.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="studio" class="studio">
+  <div class="wrap">
+    <h2><span data-ko>스튜디오</span><span data-en>Studio</span></h2>
+    <h3>Ember Crown Studio</h3>
+    <p>
+      <span data-ko>엠버 크라운 스튜디오는 하자마스터(대한민국 개인사업자)의 게임 브랜드입니다. 게임제작업과 게임배급업으로 등록되어 있으며, 첫 작품 벨모라스를 직접 개발하고 서비스합니다.</span>
+      <span data-en>Ember Crown Studio is the game label of HAJAMASTER, a sole proprietorship in the Republic of Korea, registered as a game developer and game publisher. We develop and publish our first title, VELMORAS, ourselves.</span>
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2><span data-ko>문의</span><span data-en>Contact</span></h2>
+    <h3><span data-ko>연락처와 사업자 정보</span><span data-en>Contact and business information</span></h3>
+    <div class="cols">
+      <div class="card">
+        <h4><span data-ko>고객 문의</span><span data-en>Support</span></h4>
+        <dl>
+          <dt><span data-ko>이메일</span><span data-en>Email</span></dt>
+          <dd><a href="mailto:velmoras.support@gmail.com">velmoras.support@gmail.com</a></dd>
+          <dt><span data-ko>대표번호</span><span data-en>Phone</span></dt>
+          <dd><span data-ko>1660-1609</span><span data-en>+82 1660-1609</span></dd>
+          <dt>YouTube</dt>
+          <dd><a href="https://www.youtube.com/@velmorasgame" target="_blank" rel="noopener">@velmorasgame</a></dd>
+          <dt><span data-ko>정책</span><span data-en>Policies</span></dt>
+          <dd>
+            <a href="https://simba2131-hue.github.io/privacy/"><span data-ko>개인정보처리방침</span><span data-en>Privacy Policy</span></a> ·
+            <a href="https://simba2131-hue.github.io/privacy/terms.html"><span data-ko>이용약관</span><span data-en>Terms of Service</span></a>
+          </dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h4><span data-ko>사업자 정보</span><span data-en>Business information</span></h4>
+        <dl>
+          <dt><span data-ko>상호</span><span data-en>Company</span></dt>
+          <dd><span data-ko>하자마스터</span><span data-en>HAJAMASTER (하자마스터)</span></dd>
+          <dt><span data-ko>대표</span><span data-en>Representative</span></dt>
+          <dd><span data-ko>김재황</span><span data-en>Kim Jaehwang</span></dd>
+          <dt><span data-ko>사업자등록번호</span><span data-en>Business reg. no.</span></dt>
+          <dd>225-27-01788</dd>
+          <dt><span data-ko>통신판매업 신고</span><span data-en>Mail-order report</span></dt>
+          <dd><span data-ko>제2026-인천연수구-2940호</span><span data-en>2026-Incheon Yeonsu-gu-2940</span></dd>
+          <dt><span data-ko>게임제작업 등록</span><span data-en>Game developer reg.</span></dt>
+          <dd><span data-ko>제2026-000055호</span><span data-en>No. 2026-000055</span></dd>
+          <dt><span data-ko>게임배급업 등록</span><span data-en>Game publisher reg.</span></dt>
+          <dd><span data-ko>제2026-000009호</span><span data-en>No. 2026-000009</span></dd>
+          <dt><span data-ko>주소</span><span data-en>Address</span></dt>
+          <dd><span data-ko>인천광역시 연수구 컨벤시아대로 81, 드림시티 5층 509-J508호(송도동)</span><span data-en>5F 509-J508, Dreamcity, 81 Convensia-daero, Yeonsu-gu, Incheon, Republic of Korea</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 HAJAMASTER · Ember Crown Studio ·
+    <a href="https://simba2131-hue.github.io/privacy/"><span data-ko>개인정보처리방침</span><span data-en>Privacy Policy</span></a> ·
+    <a href="https://simba2131-hue.github.io/privacy/terms.html"><span data-ko>이용약관</span><span data-en>Terms</span></a><br>
+    <span data-ko>벨모라스·VELMORAS는 하자마스터의 상표(출원 중)입니다.</span>
+    <span data-en>VELMORAS and 벨모라스 are trademarks of HAJAMASTER (applications pending).</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+    function set(l){
+      root.lang=l;
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set===l)); });
+      try{ localStorage.setItem('ecs-lang', l); }catch(e){}
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.set); }); });
+    var saved=null; try{ saved=localStorage.getItem('ecs-lang'); }catch(e){}
+    var q=new URLSearchParams(location.search).get('lang');
+    set(q==='en'||q==='ko' ? q : (saved || ((navigator.language||'').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en')));
+  })();
+</script>
+</body>
+</html>
