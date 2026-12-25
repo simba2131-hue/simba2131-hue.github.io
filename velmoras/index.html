@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>벨모라스 게임 소개</title>
+<meta name="description" content="한 사람이 기획하고 만드는 싱글플레이 판타지 RPG 벨모라스. 안드로이드 클로즈베타 2027년 1월 1일~7일.">
+<meta property="og:title" content="벨모라스 VELMORAS">
+<meta property="og:description" content="한 사람이 기획하고 만드는 싱글플레이 판타지 RPG. 클로즈베타 참가자를 찾습니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://simba2131-hue.github.io/velmoras/img/ride.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#23275c;--deep:#15173a;--ink:#f6efe2;--soft:#cfcbe0;--red:#a5232c;--gold:#f3c86b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.75 "Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+:lang(ja),:lang(zh-Hant){word-break:normal}
+:lang(ja) :is(h1,h2,.btn){word-break:auto-phrase}
+h1,h2,h3,.letter{font-family:"Gowun Batang","Batang",serif}
+:lang(ja) :is(h1,h2,h3,.letter){font-family:"Noto Serif JP",serif}
+:lang(zh-Hant) :is(h1,h2,h3,.letter){font-family:"Noto Serif TC",serif}
+h1,h2{line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:0 0 16px;max-width:36em}
+img{display:block;width:100%;object-fit:cover}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+header b{font:700 20px "Gowun Batang",serif}
+.lang{display:flex;flex-wrap:wrap}
+.lang button{min-height:44px;padding:0 11px;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.lang [aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.hero{position:relative;background:linear-gradient(#2c2f6e,#5b5aa0);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(720px,92vh)}
+.hero>img{height:100%;position:absolute;right:0;top:0;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.hero>div{position:relative;align-self:center;padding:110px 0 56px max(5vw,16px)}
+.hero p{margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#bf2f39}
+.btn.alt{background:#15173acc}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.warn{background:var(--red);color:#fff;padding-block:clamp(36px,5vw,60px)}
+.warn .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 56px;align-items:center}
+.warn p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.two+.two{margin-top:clamp(40px,6vw,80px);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.two+.two img{order:2}
+.two img{aspect-ratio:4/3;border-radius:6px}
+.two p{margin:14px 0 0}
+.cls{background:var(--sky)}
+.cls ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cls img{aspect-ratio:1;border-radius:6px;margin-bottom:14px}
+.cls p{color:var(--soft);font-size:16px}
+.letter{background:#f4ead6;color:#2a1f1c}
+.letter .in{max-width:720px}
+.letter p{font-size:18.5px;line-height:1.95;margin-top:22px}
+.letter a{color:var(--red)}
+.dream{position:relative;background:var(--deep)}
+.dream p{margin-top:18px}
+.join{background:var(--sky)}
+.join ol{padding:0;margin:28px 0 0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.join li::before{counter-increment:s;content:counter(s);display:block;font:700 26px 'Gowun Batang',serif;color:var(--gold)}
+.join li{border-top:3px solid var(--gold);padding-top:14px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:34px 0 0}
+dt{color:var(--gold)}dd{margin:0}
+footer{padding:32px max(5vw,16px) 48px;font-size:15px;color:var(--soft)}
+footer a{color:var(--soft);display:inline-block;margin-right:18px;padding:6px 0}
+@media(max-width:760px){
+.hero{display:flex;flex-direction:column;min-height:0}
+.hero>img{position:static;width:100%;height:auto;aspect-ratio:1/.86;object-position:60% 50%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.hero>div{padding:0 16px 44px;margin-top:-16px;align-self:stretch}
+.warn .in,.two,.two+.two,.join ol{grid-template-columns:minmax(0,1fr)}
+.two+.two img{order:0}
+.cls ul{gap:12px}.cls p{display:none}.cls h3{font-size:16px}
+.btn{width:100%;justify-content:center;text-align:center}
+}
+@media(max-width:420px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header><b data-t="name">벨모라스</b><div class="lang" role="group" aria-label="Language"><button id="l-ko" data-l="ko">한국어</button><button id="l-en" data-l="en">English</button><button id="l-ja" data-l="ja">日本語</button><button id="l-zh" data-l="zh">繁體中文</button></div></header>
+<main>
+<section class="hero"><img src="img/ride.jpg" alt="" width="1080" height="890"><div>
+<h1 data-t="h1">당신의 캐릭터는<br>단 한 번 살아갑니다</h1>
+<p data-t="lead">벨모라스는 혼자 떠나는 싱글플레이 판타지 RPG입니다. 부활석 없이 쓰러지면 그 캐릭터는 영영 돌아오지 않습니다. 그래서 한 걸음이 무겁고, 살아서 돌아온 마을의 불빛이 반갑습니다.</p>
+<div class="btns"><a class="btn" data-h="group" data-t="cta">안드로이드 베타 참여하기</a><a class="btn alt" data-h="form" data-t="cta2">아이폰은 신청서 남기기</a></div>
+</div></section>
+<section class="band warn"><div class="in"><h2 data-t="wh">부활석 없이 죽으면, 캐릭터는 영구히 사라집니다</h2><p data-t="wp">함께 자란 캐릭터도, 이름도 되돌릴 수 없습니다. 부활석은 모험 중에 얻거나 상점에서 살 수 있습니다. 시작하기 전에 꼭 알아 두세요.</p></div></section>
+<section class="band"><div class="in">
+<div class="two"><img src="img/town.jpg" alt="" loading="lazy"><div><h2 data-t="f1h">걸어서 들어가는 마을</h2><p data-t="f1p">여관도, 성당도, 성도 화면이 바뀌지 않고 걸어서 들어갑니다. 말을 타고 들판을 달리고, 드래곤 알을 부화시켜 함께 자랍니다.</p></div></div>
+<div class="two"><img src="img/siege.jpg" alt="" loading="lazy"><div><h2 data-t="f2h">내 손으로 싸우는 전투</h2><p data-t="f2p">자동 사냥이 없습니다. 막고, 구르고, 기술을 이어 갑니다. 보스의 빨간 기술은 막을 수 없으니 피해야 합니다. 곁에서 싸우는 동료도 쓰러질 수 있습니다.</p></div></div>
+</div></section>
+<section class="band cls"><div class="in"><h2 data-t="ch">누구로 살아 보시겠어요?</h2><ul>
+<li><img src="img/sword.jpg" alt="" loading="lazy"><h3 data-t="c1">검사</h3><p data-t="c1p">앞에서 막고 베는 검.</p></li>
+<li><img src="img/assassin.jpg" alt="" loading="lazy"><h3 data-t="c2">암살자</h3><p data-t="c2p">짧은 칼로 빈틈을 파고듭니다.</p></li>
+<li><img src="img/archer.jpg" alt="" loading="lazy"><h3 data-t="c3">실바렌</h3><p data-t="c3p">요정의 피를 이은 궁수.</p></li></ul></div></section>
+<section class="band letter"><div class="in"><h2 data-t="lh">한 사람이 기획한, 유저를 위한 게임</h2>
+<p data-t="l1">벨모라스는 큰 회사의 게임이 아닙니다. 한 사람이 기획하고 만드는 게임입니다. 돈도 시간도 넉넉하지 않아서, 무엇을 넣고 무엇을 뺄지 매번 골라야 했습니다.</p>
+<p data-t="l2">그때마다 기준은 하나였습니다. 플레이하는 분에게 좋은 일인가. 그래서 광고를 넣지 않았고, 돈을 내고 확률로 뽑는 상품도 만들지 않았습니다.</p>
+<p data-t="l3">캐릭터가 사라지는 규칙도 같은 마음으로 남겼습니다. 잃을 수 있어야 아끼게 되고, 아낀 만큼 오래 기억에 남는다고 믿습니다. 당신의 첫 캐릭터가 그렇게 기억되면 좋겠습니다.</p>
+<p data-t="l4">보내 주신 의견은 개발자가 직접 읽습니다. 메일과 유튜브 댓글로 편하게 말을 걸어 주세요. 정식 출시 뒤에도 계속 소통하겠습니다.</p>
+<p><a href="mailto:velmoras.support@gmail.com">velmoras.support@gmail.com</a><br><a href="https://www.youtube.com/@velmorasgame">YouTube @velmorasgame</a></p></div></section>
+<section class="band dream"><div class="in two"><img src="img/throne.jpg" alt="" loading="lazy"><div><h2 data-t="dh">언젠가는, 이 세계에서 서로 만나는 날까지</h2>
+<p data-t="d1">지금은 혼자 걷는 세계입니다. 대륙을 하나씩 더 넓히고, 언젠가 유저끼리도 만날 수 있게 하는 것이 제 꿈입니다. 날짜를 약속드릴 수는 없지만, 그곳을 바라보며 만들고 있습니다.</p>
+<p data-t="d2">지금은 함께 플레이하고 의견을 들려주세요. 정식 출시 뒤에 이 세계가 마음에 드셨다면, 5,000원 한 번 구매로 여는 하르벤 대륙 전체 해제로 응원해 주세요. 그 힘으로 다음 대륙을 만들겠습니다.</p></div></div></section>
+<section class="band join" id="join"><div class="in"><h2 data-t="jh">첫 모험에 함께해 주세요</h2>
+<ol><li data-t="j1">아래 버튼을 눌러 구글 그룹에 가입합니다. Play 스토어에서 쓰는 구글 계정으로 가입해 주세요.</li><li data-t="j2">베타가 열리면 그룹에서 설치 링크를 메일로 보내 드립니다.</li><li data-t="j3">같은 구글 계정으로 설치하고 플레이합니다.</li></ol>
+<dl><dt data-t="k1">기간</dt><dd data-t="v1">2027년 1월 1일 ~ 1월 7일 (안드로이드)</dd><dt data-t="k2">대상</dt><dd data-t="v2">만 14세 이상, 테스터 100명 모집</dd><dt data-t="k3">참가 보상</dt><dd data-t="v3">새해 의상 4종 중 1개와 칭호 '잿불의 선구자' (능력치 없음)</dd><dt data-t="k4">결제</dt><dd data-t="v4">그룹에 가입한 계정의 베타 중 결제는 테스트용이며, 실제로 청구되지 않습니다.</dd><dt data-t="k5">아이폰</dt><dd data-t="v5">신청서를 남겨 주시면 TestFlight가 준비되는 대로 메일로 안내드립니다. 시작일은 아직 정해지지 않았습니다.</dd></dl>
+<div class="btns"><a class="btn" data-h="group" data-t="cta">안드로이드 베타 참여하기</a><a class="btn alt" data-h="form" data-t="cta2">아이폰은 신청서 남기기</a></div></div></section>
+</main>
+<footer><p data-t="ft">개발 중인 실제 게임 화면입니다. 정식판에는 인앱 구매가 있습니다.</p><a href="https://simba2131-hue.github.io/privacy/terms.html" data-t="tos">이용약관</a><a href="https://simba2131-hue.github.io/privacy/" data-t="pp">개인정보처리방침</a><a href="https://simba2131-hue.github.io/">Ember Crown Studio</a></footer>
+<script>
+{
+const F='https://docs.google.com/forms/d/e/',G='https://groups.google.com/g/velmoras-beta';
+const form={ko:'https://forms.gle/MqQxJ19bFjJzCf7CA',en:F+'1FAIpQLScJMseLku8t0ZkkLaU0STbWZRxCUjAZsK2axOuJCJwjQB0G9Q/viewform',ja:F+'1FAIpQLSfRCqzRHgr_BknltHX0FbttLwqOmLdi01_65b0ly-YVN_sXJg/viewform',zh:F+'1FAIpQLSfRHwJygcz33AzHhF1udt61VidTpN3qL9nya_2Ao0RfszM98Q/viewform'};
+const all=[...document.querySelectorAll('[data-t]')],T={ko:{title:document.title}};
+all.forEach(e=>T.ko[e.dataset.t]=e.innerHTML);
+T.en={title:'VELMORAS game introduction',name:'VELMORAS',h1:'Your character lives<br>only once',
+lead:'VELMORAS is a single-player fantasy RPG you set out on alone. Fall without a Revive Stone, and that character never comes back. So every step has weight, and the lights of town are a welcome sight when you make it home alive.',
+cta:'Join the Android beta',cta2:'On iPhone? Leave your email',
+wh:'Die without a Revive Stone, and your character is gone forever',wp:'The character you raised, and the name you gave them, cannot be restored. You can find Revive Stones on your journey or buy them in the shop. Please know this before you begin.',
+f1h:'Towns you walk right into',f1p:'Inns, churches, even castles: you walk in through the door with no loading screen. Ride across open fields on horseback, and hatch a dragon egg to raise as your own.',
+f2h:'Battles fought by your own hand',f2p:'There is no auto-battle. Block, roll and chain your skills. A boss’s red attacks cannot be blocked, so you have to dodge. The companions fighting beside you can fall, too.',
+ch:'Who will you live as?',c1:'Swordsman',c1p:'A blade that holds the front line.',c2:'Assassin',c2p:'Short blades that find the opening.',c3:'Sylvaren',c3p:'An archer of elven blood.',
+lh:'Planned by one person, made for its players',
+l1:'VELMORAS does not come from a big company. One person plans it and makes it. Money and time have both been short, so I have had to choose, again and again, what to put in and what to leave out.',
+l2:'Each time I asked the same question: is this good for the person playing? That is why there are no ads, and why nothing is sold for real money by chance.',
+l3:'I kept permanent death for the same reason. I believe we treasure what we can lose, and remember what we treasured. I hope you will remember your first character that way.',
+l4:'The developer reads your feedback personally. Write by email or leave a comment on YouTube. I will keep listening and talking with you after launch, too.',
+dh:'Until the day we can meet in this world',d1:'For now, this is a world you walk alone. My dream is to add more continents, one by one, and someday let players meet each other here. I cannot promise a date, but that is where I am headed.',
+d2:'For now, please play along and tell me what you think. After the full launch, if you have come to love this world, you can support it with the one-time purchase that opens all of Harven (₩5,000 in Korea). That support will help me build the next continent.',
+jh:'Be there for the first adventure',j1:'Press the button below and join the Google Group. Use the Google account you use on the Play Store.',j2:'When the beta opens, the group will email you the install link.',j3:'Install with the same Google account and play.',
+k1:'Dates',v1:'January 1 to 7, 2027 (Android)',k2:'Who',v2:'Age 14 or older, looking for 100 testers',k3:'Rewards',v3:'1 of 4 New Year outfits and the title “Ember Pioneer” (cosmetic only)',k4:'Purchases',v4:'Beta purchases made with the account that joined the group are test purchases. You will not be charged.',k5:'iPhone',v5:'Leave your details in the form and we will email you once our TestFlight version is ready. The start date isn’t set yet.',
+ft:'Actual gameplay, still in development. The full game contains in-app purchases.',tos:'Terms of Service',pp:'Privacy Policy'};
+T.ja={title:'VELMORAS ゲーム紹介',name:'VELMORAS',h1:'あなたのキャラクターは、<br>一度だけ生きる',
+lead:'VELMORASは、ひとりで旅に出るシングルプレイのファンタジーRPGです。復活石なしで倒れると、そのキャラクターは二度と戻りません。だから一歩が重く、生きて帰った町の灯りがうれしいのです。',
+cta:'Android版βに参加する',cta2:'iPhoneの方は応募フォームへ',
+wh:'復活石なしで死亡すると、キャラクターは永久に消滅します',wp:'ともに歩んだキャラクターも、その名前も、元には戻せません。復活石は冒険の中で手に入れるか、ショップで購入できます。始める前に必ずご確認ください。',
+f1h:'歩いて入れる町',f1p:'宿屋も、聖堂も、城も、画面を切り替えずに歩いて入れます。馬で草原を駆け、ドラゴンの卵をかえして一緒に育てましょう。',
+f2h:'自分の手で戦うバトル',f2p:'オートバトルはありません。防いで、転がって、スキルをつなぎます。ボスの赤い技は防げないので、避けるしかありません。隣で戦う仲間も倒れることがあります。',
+ch:'誰として生きますか？',c1:'剣士',c1p:'前線で受け止め、斬る剣。',c2:'アサシン',c2p:'短剣で隙を突きます。',c3:'シルヴァレン',c3p:'エルフの血を引く弓使い。',
+lh:'ひとりで企画した、プレイヤーのためのゲーム',
+l1:'VELMORASは大きな会社のゲームではありません。ひとりで企画し、作っているゲームです。お金も時間も十分ではなく、何を入れて何をあきらめるか、そのたびに選んできました。',
+l2:'基準はいつもひとつでした。遊ぶ人にとって良いことかどうか。だから広告は入れず、お金を払って確率で引く商品も作りませんでした。',
+l3:'キャラクターが消えるルールも、同じ気持ちで残しました。失うかもしれないから大切にする。大切にしたから、長く心に残る。そう信じています。最初のキャラクターが、そんな思い出になればうれしいです。',
+l4:'いただいたご意見は開発者が直接読みます。メールやYouTubeのコメントで、気軽に声をかけてください。正式リリース後も、対話を続けていきます。',
+dh:'いつか、この世界で出会える日まで',d1:'今はひとりで歩く世界です。大陸をひとつずつ広げ、いつかプレイヤー同士も出会えるようにすることが、私の夢です。時期はお約束できませんが、そこを目指して作っています。',
+d2:'今は一緒に遊んで、ご意見を聞かせてください。正式リリース後、この世界を気に入っていただけたら、ハルヴェン大陸をすべて開放する一度きりの購入（韓国では5,000ウォン）で応援していただけるとうれしいです。その力で次の大陸を作ります。',
+jh:'最初の冒険を、一緒に',j1:'下のボタンからGoogleグループに参加します。Playストアで使っているGoogleアカウントで参加してください。',j2:'βが始まると、グループからインストール用リンクをメールでお送りします。',j3:'同じGoogleアカウントでインストールして遊びます。',
+k1:'期間',v1:'2027年1月1日～1月7日（Android）',k2:'対象',v2:'14歳以上、テスター100名募集',k3:'参加特典',v3:'お正月衣装4種から1つと、称号「残り火の先駆者」（見た目のみ）',k4:'決済',v4:'グループに参加したアカウントでのβ期間中の決済はテスト用で、実際には請求されません。',k5:'iPhone',v5:'フォームからご応募いただくと、TestFlight版の準備ができ次第メールでご案内します。開始日はまだ決まっていません。',
+ft:'開発中の実際のゲーム画面です。正式版にはアプリ内課金があります。',tos:'利用規約',pp:'プライバシーポリシー'};
+T.zh={title:'VELMORAS 遊戲介紹',name:'VELMORAS',h1:'你的角色，<br>只活這一次',
+lead:'VELMORAS 是一款獨自踏上旅程的單人奇幻RPG。沒有復活石而倒下，那個角色就再也不會回來。所以每一步都有重量，活著回到城鎮時，那裡的燈火格外溫暖。',
+cta:'參加 Android 測試',cta2:'iPhone 玩家請填報名表',
+wh:'沒有復活石而死亡，角色將永久消失',wp:'一路陪伴你的角色，連同你取的名字，都無法復原。復活石可以在冒險中取得，也可以在商店購買。開始之前，請務必了解。',
+f1h:'可以走進去的城鎮',f1p:'旅店、教堂、城堡，都能直接走進去，不必切換畫面。騎馬奔馳在原野上，孵化龍蛋，陪牠一起長大。',
+f2h:'親手戰鬥',f2p:'沒有自動戰鬥。格擋、翻滾、接上技能。頭目的紅色招式無法格擋，只能閃避。與你並肩作戰的夥伴，也可能倒下。',
+ch:'你想以誰的身分活下去？',c1:'劍士',c1p:'站在最前線格擋與揮斬。',c2:'刺客',c2p:'以短劍切入破綻。',c3:'希爾瓦倫',c3p:'承襲精靈血脈的弓箭手。',
+lh:'一個人企劃，為玩家而做的遊戲',
+l1:'VELMORAS 不是大公司的遊戲，而是由一個人企劃、製作的遊戲。資金和時間都不寬裕，每一次都得選擇要放進什麼、捨棄什麼。',
+l2:'而標準始終只有一個：這對玩的人好嗎？所以遊戲裡沒有廣告，也沒有付錢碰運氣的商品。',
+l3:'角色會消失的規則，也是出於同樣的心情而保留。我相信，因為可能失去才會珍惜，而珍惜過的會長久留在記憶裡。希望你的第一個角色也會這樣被記住。',
+l4:'大家的意見由開發者親自閱讀。歡迎寄信，或在 YouTube 留言。正式上市之後，我也會繼續與大家交流。',
+dh:'直到有一天，我們能在這個世界相遇',d1:'現在，這是一個獨自行走的世界。我的夢想是一塊一塊拓展大陸，有一天讓玩家也能在這裡相遇。我無法承諾日期，但正朝著那個方向製作。',
+d2:'現在，請和我一起玩，告訴我你的想法。正式上市後，如果你喜歡這個世界，歡迎以解鎖整個哈爾文大陸的一次性購買（韓國售價5,000韓元）支持它。這份力量會幫助我打造下一塊大陸。',
+jh:'一起踏上第一場冒險',j1:'按下方按鈕加入 Google 群組。請使用你在 Play 商店使用的 Google 帳戶。',j2:'測試開始時，群組會以電子郵件寄出安裝連結。',j3:'使用同一個 Google 帳戶安裝並開始遊玩。',
+k1:'期間',v1:'2027年1月1日～1月7日（Android）',k2:'對象',v2:'年滿14歲，招募100名測試玩家',k3:'參加獎勵',v3:'新年服裝4款任選1款，以及稱號「餘燼先驅者」（僅外觀）',k4:'付款',v4:'以加入群組的帳戶在測試期間付款，僅供測試，不會實際扣款。',k5:'iPhone',v5:'填寫報名表後，TestFlight 版本準備好時會以電子郵件通知。開始日期尚未確定。',
+ft:'開發中的實際遊戲畫面。正式版含 App 內購。',tos:'服務條款',pp:'隱私權政策'};
+const B=[...document.querySelectorAll('.lang button')];
+const set=l=>{document.documentElement.lang=l==='zh'?'zh-Hant':l;document.title=T[l].title;all.forEach(e=>e.innerHTML=T[l][e.dataset.t]);
+document.querySelectorAll('[data-h]').forEach(a=>a.href=a.dataset.h==='group'?G:form[l]);B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+B.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.l);try{localStorage.setItem('vel-lang',b.dataset.l)}catch{}}));
+const ok=l=>T[l]?l:null;let s=null;try{s=localStorage.getItem('vel-lang')}catch{}
+set(ok(new URLSearchParams(location.search).get('lang'))||ok(s)||ok((navigator.language||'ko').slice(0,2).toLowerCase())||'en');
+}
+</script>
+</body>
+</html>
