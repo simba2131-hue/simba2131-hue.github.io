@@ -30,6 +30,7 @@ a{color:var(--gold)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
 header::before{content:'';position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(#15173ad9,#15173a99 60%,transparent);pointer-events:none}
+.hero .gname{display:none;margin:0 0 2px;font:700 17px "Gowun Batang",serif;letter-spacing:.08em}
 header b{font:700 20px "Gowun Batang",serif}
 .lang{display:flex;flex-wrap:wrap}
 .lang button{min-height:44px;padding:0 11px;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
@@ -81,7 +82,7 @@ footer a{color:var(--soft);display:inline-block;margin-right:18px;padding:6px 0}
 .warn .in,.two,.two+.two,.join ol{grid-template-columns:minmax(0,1fr)}
 .two+.two img{order:0}
 .cls ul{gap:12px}.cls p{display:none}.cls h3{font-size:16px}
-header{padding-block:4px;justify-content:center}header b{display:none}.lang{flex-wrap:nowrap}.lang button{padding:0 min(11px,2.2vw);white-space:nowrap}.hero>div{margin-top:-26px}.hero h1{font-size:28px}.hero .btns{margin-top:14px}.hero .facts+p{line-height:1.6}
+header{padding-block:4px;justify-content:center}header b{display:none}.hero .gname{display:block}.lang{flex-wrap:nowrap}.lang button{padding:0 min(11px,2.2vw);white-space:nowrap}.hero>div{margin-top:-40px}.hero h1{font-size:28px}.hero .btns{margin-top:14px}.hero .facts+p{line-height:1.6}
 .bar{display:block;position:fixed;inset:auto 0 0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#15173af2;transform:translateY(110%);transition:transform .2s}
 .bar.on{transform:none}
 footer{padding-bottom:110px}
@@ -94,6 +95,7 @@ footer{padding-bottom:110px}
 <header><b data-t="name">벨모라스</b><div class="lang" role="group" aria-label="Language"><button id="l-ko" data-l="ko">한국어</button><button id="l-en" data-l="en">English</button><button id="l-ja" data-l="ja">日本語</button><button id="l-zh" data-l="zh">繁體中文</button></div></header>
 <main>
 <section class="hero"><img src="img/ride.jpg" alt="" width="1080" height="890"><div>
+<p class="gname" data-t="name">벨모라스</p>
 <h1 data-t="h1">당신의 캐릭터는<br>단 한 번 살아갑니다</h1>
 <p class="facts" data-t="facts">무료 클로즈베타 · 1월 1일~7일 · 100명 모집</p>
 <p data-t="lead">혼자 즐기는 싱글플레이 판타지 RPG. 부활석 없이 쓰러지면 그 캐릭터는 영영 돌아오지 않습니다.</p>
@@ -122,7 +124,7 @@ footer{padding-bottom:110px}
 <p data-t="d2">지금은 함께 플레이하고 의견을 들려주세요. 정식 출시 뒤에 이 세계가 마음에 드셨다면, 5,000원 한 번 구매로 여는 하르벤 대륙 전체 해제로 응원해 주세요. 그 힘으로 다음 대륙을 만들겠습니다.</p></div></div></section>
 <section class="band join" id="join"><div class="in"><h2 data-t="jh">첫 모험에 함께해 주세요</h2>
 <ol><li data-t="j1">아래 버튼을 눌러 Play 스토어에서 쓰는 구글 계정으로 로그인합니다.</li><li data-t="j2">열린 페이지에서 '그룹 가입'을 누르고, 뜨는 창에서 한 번 더 '그룹 가입'을 누릅니다. 메일 받기 설정은 끄지 말아 주세요.</li><li data-t="j3">1월 1일 베타가 열리면 설치 링크를 메일로 보내 드립니다. 같은 계정으로 설치하고 플레이하세요.</li></ol>
-<dl><dt data-t="k1">기간</dt><dd data-t="v1">2027년 1월 1일 ~ 1월 7일 (안드로이드)</dd><dt data-t="k2">대상</dt><dd data-t="v2">만 14세 이상, 테스터 100명 모집</dd><dt data-t="k3">참가 보상</dt><dd data-t="v3">새해 의상 4종 중 1개와 칭호 '잿불의 선구자' (능력치 없음)</dd><dt data-t="k4">결제</dt><dd data-t="v4">그룹에 가입한 계정의 베타 중 결제는 테스트용이며, 실제로 청구되지 않습니다.</dd><dt data-t="k5">아이폰</dt><dd data-t="v5">신청서를 남겨 주시면 TestFlight가 준비되는 대로 메일로 안내드립니다. 시작일은 아직 정해지지 않았습니다.</dd></dl>
+<dl><dt data-t="k1">기간</dt><dd data-t="v1">2027년 1월 1일 ~ 1월 7일 (아이폰은 애플 승인 후 바로)</dd><dt data-t="k2">대상</dt><dd data-t="v2">만 14세 이상, 테스터 100명 모집</dd><dt data-t="k3">참가 보상</dt><dd data-t="v3">새해 의상 4종 중 1개와 칭호 '잿불의 선구자' (능력치 없음)</dd><dt data-t="k4">결제</dt><dd data-t="v4">그룹에 가입한 계정의 베타 중 결제는 테스트용이며, 실제로 청구되지 않습니다.</dd><dt data-t="k5">아이폰</dt><dd data-t="v5">아이폰도 1월 1일부터 시작합니다(TestFlight, 애플 승인 후 바로). 신청서를 남겨 주시면 설치 방법을 메일로 보내 드립니다.</dd></dl>
 <div class="btns"><a class="btn" data-h="group" data-t="cta">안드로이드 베타 참여하기</a><a class="btn alt" data-h="form" data-t="cta2">아이폰은 신청서 남기기</a></div><p class="note"><a data-h="form" data-c="mail-bottom" data-t="fb">가입이 잘 안 되면 신청서에 Gmail 주소를 남겨 주세요. 저희가 직접 넣어 드립니다.</a></p></div></section>
 </main>
 <div class="bar" id="bar" inert><a class="btn" data-h="group" data-t="cta">안드로이드 베타 참여하기</a></div>
@@ -148,15 +150,15 @@ l4:'I read every message myself. Send me an email or leave a comment on YouTube.
 dh:'Until the day we can meet in this world',d1:'For now, this is a world you walk alone. My dream is to add more continents, one by one, and someday let players meet each other here. I cannot promise a date, but that is where I am headed.',
 d2:'For now, please play it and tell me what you think. After the full launch, if you have come to love this world, you can support it with the one-time purchase that opens all of Harven (₩5,000 in Korea). That support will help me build the next continent.',
 jh:'Join the first adventure',j1:'Press the button below and sign in with the Google account you use on the Play Store.',j2:'On the page that opens, tap “Join group”, then tap “Join group” again in the window that appears. Please leave email delivery on.',j3:'When the beta opens on January 1, we will email you the install link. Install with the same account and play.',
-k1:'Dates',v1:'January 1 to 7, 2027 (Android)',k2:'Who',v2:'Age 14 or older, looking for 100 testers',k3:'Rewards',v3:'1 of 4 New Year outfits and the title “Ember Pioneer” (cosmetic only)',k4:'Purchases',v4:'Beta purchases made with the account that joined the group are test purchases. You will not be charged.',k5:'iPhone',v5:'Leave your details in the form and we will email you once our TestFlight version is ready. The start date isn’t set yet.',
+k1:'Dates',v1:'January 1 to 7, 2027 (iPhone: as soon as Apple approves)',k2:'Who',v2:'Age 14 or older, looking for 100 testers',k3:'Rewards',v3:'1 of 4 New Year outfits and the title “Ember Pioneer” (cosmetic only)',k4:'Purchases',v4:'Beta purchases made with the account that joined the group are test purchases. You will not be charged.',k5:'iPhone',v5:'iPhone also starts January 1 through TestFlight, as soon as Apple approves it. Fill in the form and we will email you how to install it.',
 ft:'Actual gameplay, still in development. The full game contains in-app purchases.',tos:'Terms of Service',pp:'Privacy Policy',facts:'Free closed beta · Jan 1–7 · 100 spots · English supported',note:'On Android, sign in with Google and tap “Join group”. That’s all it takes to sign up.',fb:'Can’t join the group? Leave your Gmail address in the form and we’ll add you.',ct:'To count visits and button taps, this page records only language, device type and where you came from, anonymously (using Google Forms). No cookies, names or emails.'};
-T.ja={title:'VELMORAS ゲーム紹介',name:'VELMORAS',h1:'あなたのキャラクターは、<br>一度だけ生きる',
-lead:'ひとりで旅に出るシングルプレイのファンタジーRPG。復活石なしで倒れると、そのキャラクターは二度と戻りません。',
-cta:'Android版βテストに参加する',cta2:'iPhoneの方は応募フォームへ',
+T.ja={title:'VELMORAS ゲーム紹介',name:'VELMORAS',h1:'キャラクターの命は、<br>たったひとつ',
+lead:'馬で草原を駆け、城壁まで壊せるシングルプレイのオープンワールドRPG。ただし復活石なしで倒れると、そのキャラクターは二度と戻りません。',
+cta:'Android版βテストに参加する',cta2:'iPhone版βテストに応募する',
 wh:'復活石なしで死亡すると、キャラクターは永久に消滅します',wp:'ともに歩んだキャラクターも、その名前も、元には戻せません。復活石は冒険の中で手に入れるか、ショップで購入できます。始める前に必ずご確認ください。',
 f1h:'城壁を壊し、城まで歩いて入り、自分のやり方で',f1p:'城壁も、家の扉も、柵も壊せます。壊れた場所は町の人々が自分たちで直します。宿屋・聖堂・城まで画面を切り替えずに歩いて入り、どう遊ぶかはあなたが決めます。馬で草原を駆け、ドラゴンの卵をかえして一緒に育てましょう。',
-f3h:'みんなで攻め込む攻城戦',f3p:'最初の村を出る前に、敵に占拠された木柵の砦へ村人や衛兵と一緒に攻め込みます。城門を壊して中へ入り、砦の中庭で敵の騎士隊長と対決します。ギルドで集めた仲間と一緒に戦うこともできます。',f2h:'自分の手で戦うバトル',f2p:'オートバトルはありません。防いで、転がって、スキルをつなぎます。ボスの赤い技は防げないので、避けるしかありません。隣で戦う仲間も倒れることがあります。',
-ch:'誰として生きますか？',c1:'剣士',c1p:'前線で受け止め、斬る剣。',c2:'アサシン',c2p:'短剣で隙を突きます。',c3:'シルヴァレン',c3p:'エルフの血を引く弓使い。',
+f3h:'みんなで攻め込む攻城戦',f3p:'最初の村を出る前に、敵に占拠された木柵の砦へ村人や衛兵と一緒に攻め込みます。城門を壊して中へ入り、砦の中庭で敵の騎士隊長と対決します。ギルドで集めた仲間と一緒に戦うこともできます。',f2h:'自分の手で戦うバトル',f2p:'オートバトルはありません。ガードと回避を使い分け、スキルをつないで戦います。ボスの赤い攻撃はガードできないので、避けるしかありません。隣で戦う仲間も倒れることがあります。',
+ch:'どの職業で冒険しますか？',c1:'剣士',c1p:'最前線で攻撃を受け止め、斬り込みます。',c2:'アサシン',c2p:'短剣で隙を突きます。',c3:'シルヴァレン',c3p:'エルフの血を引く弓使い。',
 lh:'ひとりで企画した、プレイヤーのためのゲーム',
 l1:'VELMORASは大きな会社のゲームではありません。ひとりで企画し、作っているゲームです。お金も時間も十分ではなく、何を入れて何をあきらめるか、そのたびに選んできました。',
 l2:'基準はいつもひとつでした。遊ぶ人にとって良いことかどうか。だから広告は入れず、有料ガチャも作りませんでした。',
@@ -165,7 +167,7 @@ l4:'いただいたご意見は開発者が直接読みます。メールやYouT
 dh:'いつか、この世界で出会える日まで',d1:'今はひとりで歩く世界です。大陸をひとつずつ広げ、いつかプレイヤー同士も出会えるようにすることが、私の夢です。時期はお約束できませんが、そこを目指して作っています。',
 d2:'今は一緒に遊んで、ご意見を聞かせてください。正式リリース後、この世界を気に入っていただけたら、ハルヴェン大陸をすべて解放する一度きりの購入（韓国では5,000ウォン）で応援していただけるとうれしいです。その力で次の大陸を作ります。',
 jh:'最初の冒険を、一緒に',j1:'下のボタンを押し、Playストアで使っているGoogleアカウントでログインします。',j2:'開いたページで「グループに参加」を押し、表示される画面でもう一度「グループに参加」を押します。メールの受信設定はオフにしないでください。',j3:'1月1日にβが始まると、インストール用リンクをメールでお送りします。同じアカウントでインストールして遊べます。',
-k1:'期間',v1:'2027年1月1日～1月7日（Android）',k2:'対象',v2:'14歳以上、テスター100名募集',k3:'参加特典',v3:'お正月衣装4種から1つと、称号「残り火の先駆者」（見た目のみ）',k4:'決済',v4:'グループに参加したアカウントでのβ期間中の決済はテスト用で、実際には請求されません。',k5:'iPhone',v5:'フォームからご応募いただくと、TestFlight版の準備ができ次第メールでご案内します。開始日はまだ決まっていません。',
+k1:'期間',v1:'2027年1月1日～1月7日（iPhoneはAppleの承認後すぐ）',k2:'対象',v2:'14歳以上、テスター100名募集',k3:'参加特典',v3:'お正月衣装4種から1つと、称号「残り火の先駆者」（見た目のみ）',k4:'決済',v4:'グループに参加したアカウントでのβ期間中の決済はテスト用で、実際には請求されません。',k5:'iPhone',v5:'iPhone版も1月1日から開始予定です（TestFlight、Appleの承認後すぐ）。フォームからご応募いただくと、インストール方法をメールでお送りします。',
 ft:'開発中の実際のゲーム画面です。正式版にはアプリ内課金があります。',tos:'利用規約',pp:'プライバシーポリシー',facts:'無料クローズドβ・1月1日～7日・100名募集・日本語対応',note:'Androidの方は、Googleにログインして「グループに参加」を押すだけで応募完了です。',fb:'うまく参加できない場合は、フォームにGmailアドレスをご記入ください。こちらで登録します。',ct:'訪問数とボタンが押された数を数えるため、このページは言語・端末の種類・流入元だけを匿名で記録します（Googleフォームを利用）。Cookie、お名前、メールアドレスは使いません。'};
 T.zh={title:'VELMORAS 遊戲介紹',name:'VELMORAS',h1:'你的角色，<br>只活這一次',
 lead:'獨自踏上旅程的單人奇幻RPG。沒有復活石而倒下，那個角色就再也不會回來。',
@@ -182,7 +184,7 @@ l4:'大家的意見由開發者親自閱讀。歡迎寄信，或在 YouTube 留�
 dh:'直到有一天，我們能在這個世界相遇',d1:'現在，這是一個獨自行走的世界。我的夢想是一塊一塊拓展大陸，有一天讓玩家也能在這裡相遇。我無法承諾日期，但正朝著那個方向製作。',
 d2:'現在，請和我一起玩，告訴我你的想法。正式上市後，如果你喜歡這個世界，歡迎以解鎖整個哈爾文大陸的一次性購買（韓國售價5,000韓元）支持它。這份力量會幫助我打造下一塊大陸。',
 jh:'一起踏上第一場冒險',j1:'按下方按鈕，以你在 Play 商店使用的 Google 帳戶登入。',j2:'在開啟的頁面按「加入群組」，並在跳出的視窗再按一次「加入群組」。請不要關閉電子郵件通知。',j3:'1月1日測試開始時，我們會以電子郵件寄出安裝連結。用同一個帳戶安裝就能開始遊玩。',
-k1:'期間',v1:'2027年1月1日～1月7日（Android）',k2:'對象',v2:'年滿14歲，招募100名測試玩家',k3:'參加獎勵',v3:'新年服裝4款任選1款，以及稱號「餘燼先驅者」（僅外觀）',k4:'付款',v4:'以加入群組的帳戶在測試期間付款，僅供測試，不會實際扣款。',k5:'iPhone',v5:'填寫報名表後，TestFlight 版本準備好時會以電子郵件通知。開始日期尚未確定。',
+k1:'期間',v1:'2027年1月1日～1月7日（iPhone 於 Apple 核准後立即開放）',k2:'對象',v2:'年滿14歲，招募100名測試玩家',k3:'參加獎勵',v3:'新年服裝4款任選1款，以及稱號「餘燼先驅者」（僅外觀）',k4:'付款',v4:'以加入群組的帳戶在測試期間付款，僅供測試，不會實際扣款。',k5:'iPhone',v5:'iPhone 版也預計從1月1日開始（TestFlight，Apple 核准後立即開放）。填寫報名表後，我們會以電子郵件寄出安裝方式。',
 ft:'開發中的實際遊戲畫面。正式版含 App 內購。',tos:'服務條款',pp:'隱私權政策',facts:'免費封閉測試・1月1日～7日・招募100名・支援繁體中文',note:'Android 玩家登入 Google 後按「加入群組」，就完成報名。',fb:'如果無法順利加入，請在報名表留下 Gmail 地址，我們會直接幫你加入。',ct:'為了統計造訪次數與按鈕點擊次數，本頁僅匿名記錄語言、裝置類型與來源（使用 Google 表單）。不使用 Cookie，也不記錄姓名或電子郵件。'};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),bar=document.getElementById('bar');
 if(ios){document.querySelectorAll('.btns').forEach(d=>{const[a,i]=d.children;a.classList.add('alt');i.classList.remove('alt');d.prepend(i)});const b=bar.firstElementChild;b.dataset.h='form';b.dataset.t='cta2';document.querySelector('.hero .note').dataset.t='v5';document.getElementById('alt').remove();all.splice(all.findIndex(e=>!e.isConnected),1)}
