@@ -223,7 +223,7 @@ Object.assign(T.ja,{qh:'メールアドレスだけで応募完了',qb:'無料�
 Object.assign(T.zh,{qh:'只要留下電子郵件就完成報名',qb:'免費報名',qc:'我已年滿14歲，並同意為登記測試資格及寄送參加說明而蒐集我的電子郵件與手機類型。',qn:'測試結束6個月後刪除。透過 Google 表單（美國等地）處理。若不同意則無法參加。',alt1:'直接加入 Google 群組（Android）',alt2:'使用完整報名表',vid:'▶ 觀看影片',qbar:'10秒完成報名',l1b:'① 加入 Google 群組',l2b:'② 立即安裝',tfb:'用 TestFlight 立即安裝',ln:'請先用 Play 商店的 Google 帳戶完成①，再按②。測試期間的付款不會實際扣款。',qp:'電子郵件（Android 請填 Play 商店的 Gmail）',qok:'報名完成！1月1日會以電子郵件寄出安裝方式。',qokl:'報名完成！我們很快會以電子郵件寄出安裝方式。',qerr:'請確認電子郵件地址。',qck:'請勾選同意欄。',qhl:'不順利的話，只要留下電子郵件',factsl:'免費封閉測試進行中・至1月7日・立即遊玩・支援繁體中文'});
 // Early start (12/30): Android can install now, official beta stays Jan 1-7. NEWYEAR = 2027-01-01 00:00 KST.
 // TF = TestFlight public link; empty = iPhone keeps the email form. Approved link, switch on after a real-iPhone check: https://testflight.apple.com/join/eqUStZpn
-const TF='',PLAY='https://play.google.com/apps/testing/com.embercrown.velmoras';
+const TF='https://testflight.apple.com/join/eqUStZpn',PLAY='https://play.google.com/apps/testing/com.embercrown.velmoras';
 const VID={ko:'4bbBBtmrarY',en:'wErB_Ld0Tcg',ja:'Nct8_3aUtpo',zh:'kTM7MxMxYCI'};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),NEWYEAR=Date.now()>=Date.UTC(2026,11,31,15,0),LIVE=!ios||!!TF||NEWYEAR,bar=document.getElementById('bar'),$=id=>document.getElementById(id);
 if(ios){document.querySelectorAll('.join .btns').forEach(d=>{const[a,i]=d.children;a.classList.add('alt');i.classList.remove('alt');d.prepend(i)});const g=document.querySelector('#alt [data-h=group]');g.nextSibling.remove();g.remove();all.splice(all.indexOf(g),1)}
